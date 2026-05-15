@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Canteen Wallet</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1 class="mt-5">Canteen Wallet</h1>
+
+    <h2>Create Wallet</h2>
+    <form th:action="@{/api/wallets}" method="post">
+        <button type="submit" class="btn btn-primary">Create New Wallet</button>
+    </form>
+
+    <h2 class="mt-5">Transfer Money</h2>
+    <form th:action="@{/api/wallets/transfer}" method="post">
+        <div class="form-group">
+            <label for="fromWalletId">From Wallet ID:</label>
+            <input type="text" class="form-control" id="fromWalletId" name="fromWalletId" required>
+        </div>
+        <div class="form-group">
+            <label for="toWalletId">To Wallet ID:</label>
+            <input type="text" class="form-control" id="toWalletId" name="toWalletId" required>
+        </div>
+        <div class="form-group">
+            <label for="amount">Amount:</label>
+            <input type="number" class="form-control" id="amount" name="amount" required>
+        </div>
+        <button type="submit" class="btn btn-success">Transfer Money</button>
+    </form>
+
+    <h2 class="mt-5">Get Wallet Information</h2>
+    <form th:action="@{/api/wallets/{id}(id=${walletId})}" method="get">
+        <div class="form-group">
+            <label for="walletId">Wallet ID:</label>
+            <input type="text" class="form-control" id="walletId" name="walletId" required>
+        </div>
+        <button type="submit" class="btn btn-info">Get Wallet</button>
+    </form>
+
+    <!-- Display Result -->
+    <div>
+        <h3>Results:</h3>
+        <div th:if="${wallet}">
+            <p>Wallet ID: <span th:text="${wallet.id}"></span></p>
+            <p>Balance: <span th:text="${wallet.balance}"></span></p>
+            <p th:if="${message}" th:text="${message}"></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
